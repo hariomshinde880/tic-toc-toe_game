@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111827;color:#fff;font-family:system-ui,sans-serif;text-align:center}
+.board{position:relative;display:grid;grid-template-columns:repeat(3,90px);gap:8px;justify-content:center}
+.cell{position:relative;width:90px;height:90px;background:#1f2937;border-radius:10px;font:bold 48px/90px system-ui}
+input{position:absolute;opacity:0;pointer-events:none}
+label{position:absolute;inset:0;cursor:pointer}
+label.lx{z-index:calc(1 - var(--t))}
+label.lo{z-index:var(--t)}
+.cell:has(input:checked) label{display:none}
+.cell:has(.x:checked)::after{content:"X";color:#38bdf8}
+.cell:has(.o:checked)::after{content:"O";color:#fbbf24}
+.tx{opacity:calc(1 - var(--t))}
+.to{opacity:var(--t)}
+.status{display:grid}
+.status span{grid-area:1/1}
+.result{display:none;position:absolute;inset:0;z-index:5;place-items:center;background:#000c;border-radius:10px;font-size:32px}
+button{margin-top:20px;padding:10px 24px;font-size:16px;border:0;border-radius:8px;cursor:pointer}
+.game:has([name=c1]:checked){--a1:1}
+.game:has([name=c2]:checked){--a2:1}
+.game:has([name=c3]:checked){--a3:1}
+.game:has([name=c4]:checked){--a4:1}
+.game:has([name=c5]:checked){--a5:1}
+.game:has([name=c6]:checked){--a6:1}
+.game:has([name=c7]:checked){--a7:1}
+.game:has([name=c8]:checked){--a8:1}
+.game:has([name=c9]:checked){--a9:1}
+.status,.board{--t:mod(calc(var(--a1,0) + var(--a2,0) + var(--a3,0) + var(--a4,0) + var(--a5,0) + var(--a6,0) + var(--a7,0) + var(--a8,0) + var(--a9,0)),2)}
+.game:has([name=c1]:checked):has([name=c2]:checked):has([name=c3]:checked):has([name=c4]:checked):has([name=c5]:checked):has([name=c6]:checked):has([name=c7]:checked):has([name=c8]:checked):has([name=c9]:checked) .draw{display:grid}
+.game:has(#x1:checked):has(#x2:checked):has(#x3:checked) .winx,
+.game:has(#x4:checked):has(#x5:checked):has(#x6:checked) .winx,
+.game:has(#x7:checked):has(#x8:checked):has(#x9:checked) .winx,
+.game:has(#x1:checked):has(#x4:checked):has(#x7:checked) .winx,
+.game:has(#x2:checked):has(#x5:checked):has(#x8:checked) .winx,
+.game:has(#x3:checked):has(#x6:checked):has(#x9:checked) .winx,
+.game:has(#x1:checked):has(#x5:checked):has(#x9:checked) .winx,
+.game:has(#x3:checked):has(#x5:checked):has(#x7:checked) .winx{display:grid}
+.game:has(#o1:checked):has(#o2:checked):has(#o3:checked) .wino,
+.game:has(#o4:checked):has(#o5:checked):has(#o6:checked) .wino,
+.game:has(#o7:checked):has(#o8:checked):has(#o9:checked) .wino,
+.game:has(#o1:checked):has(#o4:checked):has(#o7:checked) .wino,
+.game:has(#o2:checked):has(#o5:checked):has(#o8:checked) .wino,
+.game:has(#o3:checked):has(#o6:checked):has(#o9:checked) .wino,
+.game:has(#o1:checked):has(#o5:checked):has(#o9:checked) .wino,
+.game:has(#o3:checked):has(#o5:checked):has(#o7:checked) .wino{display:grid}
